@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yo'lchi — sayohat rejalashtiruvchi</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav class="nav"><a class="logo" href="#bosh">Yo'lchi</a>
+<a class="m" href="#bosh" data-s="bosh">Bosh sahifa</a>
+<a class="m" href="#joylar" data-s="joylar">Joylar</a>
+<a class="m" href="#reja" data-s="reja">Reja <span class="badge" id="soni">0</span></a>
+<a class="m" href="#maslahat" data-s="maslahat">Maslahat</a>
+<a class="m" href="#aloqa" data-s="aloqa">Aloqa</a>
+<button class="btn kichik och" onclick="tema()">Tun / Kun</button></nav></header>
+<main>
+<section class="sahifa" id="s-bosh" hidden>
+<div class="hero"><h1>O'zbekistonni kashf eting</h1><p>Joy tanlang, kunlarni belgilang, byudjetni hisoblang va tayyor rejani do'stlaringizga yuboring. Hammasi bitta joyda.</p><a class="btn" href="#joylar">Joylarni ko'rish</a> <a class="btn och" href="#maslahat">Menga qaysi joy mos?</a></div>
+<h2>Qanday ishlaydi</h2>
+<div class="qadam"><div><b>1. Tanlang</b><br>Joylar sahifasida qidiring, tur va fasl bo'yicha saralang. "Batafsil" tugmasi joy haqida hamma narsani ko'rsatadi.</div><div><b>2. Rejalang</b><br>Joyni rejaga qo'shing, kunlar sonini yozing, tartibini ↑↓ tugmalari bilan o'zgartiring.</div><div><b>3. Hisoblang</b><br>Byudjetni kiriting: sayt qancha qolishini yoki oshib ketishini ko'rsatadi.</div></div>
+<h2>Mashhur yo'nalishlar</h2><div class="royxat" id="mashhur"></div>
+</section>
+<section class="sahifa" id="s-joylar" hidden><h1>Joylar</h1>
+<div class="panel"><input id="qidiruv" placeholder="Joy yoki viloyat nomi" aria-label="Qidiruv"><select id="tur" aria-label="Turi"><option>Hammasi</option><option>Tarixiy</option><option>Tabiat</option><option>Shahar</option></select>
+<select id="fasl" aria-label="Fasl"><option value="Hammasi">Barcha fasllar</option><option>Bahor</option><option>Yoz</option><option>Kuz</option><option>Qish</option></select>
+<select id="tartib" aria-label="Tartib"><option value="nom">Tartib: asl</option><option value="arzon">Arzondan qimmatga</option><option value="qimmat">Qimmatdan arzonga</option></select></div>
+<p class="son" id="natijaSoni"></p><div class="royxat" id="joylar"></div></section>
+<section class="sahifa" id="s-reja" hidden><h1>Mening sayohat rejam</h1>
+<div class="byudjet"><label>Byudjetim (so'm)<input id="byudjet" type="number" min="0" placeholder="Masalan: 2000000" oninput="byud(this.value)"></label></div>
+<div id="jadval"></div><p class="jami" id="jami"></p><div class="bar" id="bar" style="display:none"><span id="barIch"></span></div>
+<div id="yol"></div>
+<p><button class="btn och" id="tozBtn" onclick="tozala()">Rejani tozalash</button> <button class="btn och" onclick="nusxa()">Rejani nusxalash</button> <a class="btn" href="#joylar">Joy qo'shish</a></p>
+<textarea id="nusxaMatn" readonly hidden aria-label="Reja matni"></textarea></section>
+<section class="sahifa" id="s-maslahat" hidden><h1>Menga qaysi joy mos?</h1><p>Ikki-uch savolga javob bering, sayt mos joylarni topadi.</p>
+<div class="panel"><select id="qt" aria-label="Nima yoqadi"><option>Hammasi</option><option>Tarixiy</option><option>Tabiat</option><option>Shahar</option></select>
+<select id="qb" aria-label="Byudjet"><option value="300000">Kuniga 300 000 so'mgacha</option><option value="400000">Kuniga 400 000 so'mgacha</option><option value="500000" selected>Kuniga 500 000 so'mgacha</option></select>
+<select id="qf" aria-label="Fasl"><option value="Hammasi">Istalgan fasl</option><option>Bahor</option><option>Yoz</option><option>Kuz</option><option>Qish</option></select>
+<button class="btn" onclick="tavsiya()">Joy topish</button></div><div id="natija"></div>
+<h2>Ko'p so'raladigan savollar</h2>
+<details><summary>Viza kerakmi?</summary><p>Bu qaysi davlat fuqarosi ekaningizga bog'liq. Safardan oldin rasmiy manbalarda tekshiring.</p></details>
+<details><summary>Shaharlar orasida qanday yurish mumkin?</summary><p>Toshkent, Samarqand va Buxoro orasida Afrosiyob tezyurar poyezdi qulay. Xiva va Termiz uzoqda, ularga samolyot yoki tungi poyezd bilan borgan ma'qul.</p></details>
+<details><summary>Pulni qanday olib yuray?</summary><p>Asosan naqd so'm kerak bo'ladi. Katta do'kon va mehmonxonalarda karta ishlaydi, bozor va kichik joylarda naqd pul so'rashadi.</p></details>
+<details><summary>Qanday kiyinish kerak?</summary><p>Yozda yengil va ochiq rangli kiyim, boshga qalpoq. Masjid va maqbaralarga kirganda yelka va tizzalar yopiq bo'lsin. Tog'larga issiq kiyim oling.</p></details>
+<details><summary>Qachon borgan yaxshi?</summary><p>Shaharlar uchun bahor (aprel–may) va kuz (sentabr–oktabr). Yozda janub juda issiq bo'ladi, tog'lar esa aynan yozda qulay.</p></details>
+</section>
+<section class="sahifa" id="s-aloqa" hidden><h1>Aloqa</h1><p>Savol yoki taklifingiz bo'lsa, yozing.</p><div id="xabar"></div>
+<form onsubmit="yuborish(event)"><label>Ismingiz<input name="ism"></label><label>Email<input name="email" placeholder="ali@mail.uz"></label><label>Xabar<textarea name="matn" rows="4"></textarea></label><button class="btn" type="submit">Yuborish</button></form></section>
+</main>
+<dialog id="oyna"><div class="ich" id="oynaIch"></div></dialog>
+<div id="toast" role="status"></div>
+<footer>© 2026 Yo'lchi sayohat rejalashtiruvchi. O'quv loyihasi.</footer>
+<script src="app.js"></script>
+</body></html>
